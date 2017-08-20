@@ -22,8 +22,8 @@ Queries from April 2013 to date and returns spending and items by CCG by month.
 | Output                    | Function      |
 | --------------------------|:-------------:|
 | Spending by CCG on a chemical | spending_by_CCG(chemical_code = "...")|
-| Individual CCGs by code (+/- on a chemical) |spending_by_CCG(CCG_code = "...")|
-
+| Individual CCGs by code |spending_by_CCG(CCG_code = "...")|
+| Individual CCGs by code on a chemical |spending_by_CCG(CCG_code = "...", chemical_code = "...")|
 ## 3. Spending by practice
 Queries from August 2010 to date and returns total spending and items by practice by month.
 You must specify either an organisation, or a date.
