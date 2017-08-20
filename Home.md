@@ -3,6 +3,8 @@ Welcome to the openprescribingR wiki!
 Using the (beta) RESTful API and a few lines of R, I've made a small set of functions to download and import OpenPrescribing data directly into RStudio.
 You could still download it onto your desktop directly from the API, but I think that doing this in-studio makes it much more reproducible.
 
+20/08/17: I'm currently working on a script to inspect the data imported from openprescribing.net against the official publications at NHS digital for validation in research, but this will be take some time to run, require a lot of data storage (depending on what it's checking) and I've no reason to doubt the data at OpenPrescribing.net.
+
 # Spending
 Retrieve total spending and items by CCG or practice on a particular chemical, presentation or BNF section. (Spending is calculated using the actual_cost field in the HSCIC data, items using the total_items field.)
 
