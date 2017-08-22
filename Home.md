@@ -43,7 +43,8 @@ You must specify either an organisation, or a date.
 | Spending by all practices on a bnf section, April 2015 | spending_by_practice(BNF_section_code = "0212", date_code = "2015-04-01")|
 
 Or a variation of the above (with at least 1 practice_code, date_code, or CCG_code).
-Or a variation of the above (with at least 1 practice_code, date_code, or CCG_code). N.B A BNF section gives a prefix to the chemical, which gives a prefix to the presentation/product format. e.g. "0212" are lipid-regulating drugs, "0212000AA" is Rosuvastatin Calcium, "0212000AAAAAAAA" is Rosuvastatin Calc_Tab 10mg.
+N.B A BNF section gives a prefix to the chemical, which gives a prefix to the presentation/product format. 
+e.g. "0212" are lipid-regulating drugs, "0212000AA" is Rosuvastatin Calcium, "0212000AAAAAAAA" is Rosuvastatin Calc_Tab 10mg.
 
 # Information
 Methods to retrieve information about CCGs, practices, and BNF codes.
@@ -53,10 +54,10 @@ Search for the official name and code of BNF sections, chemicals and presentatio
 
 | Output                    | Function      |
 | --------------------------|:-------------:|
-| All BNF sections, chemicals and presentations matching a name (case-insensitive) | drug_details(name= "...")|
-| All chemicals and presentations matching a code |drug_details(chemical_or_presentation_code= "...")|
-| All BNF sections matching a code | drug_details(BNF_section_code= "...")|
-| All BNF sections, chemicals and presentations exactly matching a name or code | drug_details(exact_name_or_code= "...")|
+| All BNF sections, chemicals and presentations matching a name (case-insensitive) | drug_details(name= "lipid")|
+| All chemicals and presentations matching a code |drug_details(chemical_or_presentation_code= "0212000AA")|
+| All BNF sections matching a code | drug_details(BNF_section_code= "2.4")|
+| All BNF sections, chemicals and presentations exactly matching a name or code | drug_details(exact_name_or_code= "212000AA")|
 
 Or a variation of the above (with at least 1 name, chemical_or_presentation_code, BNF_section_code, or exact_name_or_code).
 N.B For now the use of multiple terms in one category requires "&q=", e.g 
@@ -84,7 +85,7 @@ Search for details about a CCG or practice by code or name. Returns values for a
 | --------------------------|:-------------:|
 | Total list size for all CCGs | list_size()   |
 | Total list size for all practices by practice code, or CCG code | list_size(list_size_by_code= "03V")|
-| ASTRO-PU cost and items for practices by practice code, or CCG code | list_size(ASTRO_PU_by_code= "...")|
+| ASTRO-PU cost and items for practices by practice code, or CCG code | list_size(ASTRO_PU_by_code= "03V")|
 
 ## 7. CCG boundaries
 Search for the boundaries of a CCG, or location of a practice, by code. Returns GeoJSON.
