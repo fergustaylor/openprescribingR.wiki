@@ -14,30 +14,36 @@ Queries from August 2010 to date and returns total spending and items by month
 | Output                    | Function      |
 | --------------------------|:-------------:|
 | Total prescribing spending by month | spending_by_code() |
-| Total by BNF code by month |spending_by_code(BNF_code = "0212")|
+| Total by BNF code by month | spending_by_code(BNF_code = "0212")|
+| Total by BNF section by month | spending_by_code(BNF_code = "2.4")|
+| Reference with other openprescribingR funct | spending_by_code(BNF_code = drug_details(BNF_section = "2.4")$id[1])|
+| Or.. | id <- drug_details(BNF_section = "2.4") %>% dplyr::filter(name=="Beta-Adrenoceptor Blocking Drugs") %>% dplyr::select(id)
+|  |  spending_by_code(BNF_code = id) |
 
 ## 2. Spending by CCG
 Queries from April 2013 to date and returns spending and items by CCG by month.
 
 | Output                    | Function      |
 | --------------------------|:-------------:|
-| Spending by CCG on a chemical | spending_by_CCG(chemical_code = "...")|
-| Individual CCGs by code |spending_by_CCG(CCG_code = "...")|
-| Individual CCGs by code on a chemical |spending_by_CCG(CCG_code = "...", chemical_code = "...")|
+| Spending by CCG on a chemical | spending_by_CCG(chemical_code = "0212000AA")|
+| Individual CCGs by code |spending_by_CCG(CCG_code = "03V")|
+| Individual CCGs by code on a chemical |spending_by_CCG(CCG_code = "03V", chemical_code = "0212000AA")|
+
 ## 3. Spending by practice
 Queries from August 2010 to date and returns total spending and items by practice by month.
 You must specify either an organisation, or a date.
 
 | Output                    | Function      |
 | --------------------------|:-------------:|
-| Spending by all practices on a BNF section | spending_by_practice(BNF_section_code = "...")|
-| Spending by all practices on a chemical |spending_by_practice(chemical_code = "...")
+| Spending by all practices on a BNF section | spending_by_practice(BNF_section_code = "0212")|
+| Spending by all practices on a chemical |spending_by_practice(chemical_code = "0212000AA")
 | Spending by all practices on a presentation | spending_by_practice(presentation_code = "0212000AAAAAAAA")|
-| Spending by an individual practice | spending_by_practice(practice_code = "...")|
-| Spending by all practices in a CCG | spending_by_practice(CCG_code = "...")|
+| Spending by an individual practice | spending_by_practice(practice_code = "H81068")|
+| Spending by all practices in a CCG | spending_by_practice(CCG_code = "03V")|
 | Spending by all practices on a bnf section, April 2015 | spending_by_practice(BNF_section_code = "0212", date_code = "2015-04-01")|
 
 Or a variation of the above (with at least 1 practice_code, date_code, or CCG_code).
+Or a variation of the above (with at least 1 practice_code, date_code, or CCG_code). N.B A BNF section gives a prefix to the chemical, which gives a prefix to the presentation/product format. e.g. "0212" are lipid-regulating drugs, "0212000AA" is Rosuvastatin Calcium, "0212000AAAAAAAA" is Rosuvastatin Calc_Tab 10mg.
 
 # Information
 Methods to retrieve information about CCGs, practices, and BNF codes.
@@ -61,10 +67,11 @@ Search for details about a CCG or practice by code or name.
 
 | Output                    | Function      |
 | --------------------------|:-------------:|
-| All organisations matching a code or name | organisation_codes(organisation_code_or_name= "...")   |
-| All CCGs matching a code or name |organisation_codes(CCG_code_or_name= "...")|
-| All practices matching a code or name | list_size(ASTRO_PU_by_code= "...")|
-| All organisations exactly matching a code or name | organisation_codes(exact_name_or_code= "...")|
+| All organisations matching a code or name | organisation_codes(organisation_code_or_name= "wish")   |
+| All CCGs matching a code or name |organisation_codes(CCG_code_or_name= "Gloucester")|
+| All practices matching a code or name | organisation_codes(practice_code_or_name= "Gloucester")|
+| All organisations exactly matching a code or name | organisation_codes(exact_name_or_code= "99H")|
+| Multiple search terms | organisation_codes(organisation_code_or_name= "Beaumont&q=Gloucester")|
 
 Or a variation of the above (with at least 1 organisation_code_or_name, CCG_code_or_name, practice_code_or_name, or exact_name_or_code).
 N.B For now the use of multiple terms in one category requires "&q=", e.g 
