@@ -98,6 +98,7 @@ Or as a Simple Features Collection if `as_sf = TRUE`.
 | Location (approximate) of a practice in a CCG | CCG_boundaries_or_location(CCG_code = "99H", practice_code = "P87003")|
 | Location (approximate) of a practice | CCG_boundaries_or_location(practice_code = "P87003")|
 | Return as sfc. | CCG_boundaries_or_location(as_sf = TRUE)| 
+|  |  | 
 |  | CCG_boundaries_or_location(CCG_code = "99H", as_sf = TRUE)| 
 |  | CCG_boundaries_or_location(CCG_code = "99H", practice_code = "P87003", as_sf = TRUE)| 
 |  | CCG_boundaries_or_location(practice_code = "P87003", as_sf = TRUE)| 
