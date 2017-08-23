@@ -88,19 +88,16 @@ Search for details about a CCG or practice by code or name. Returns values for a
 | ASTRO-PU cost and items for practices by practice code, or CCG code | list_size(ASTRO_PU_by_code= "03V")|
 
 ## 7. CCG boundaries
-Search for the boundaries of a CCG, or location of a practice, by code. Returns GeoJSON.
+Search for the boundaries of a CCG, or location of a practice, by code. Returns GeoJSON as default.
+Or as a Simple Features Collection if `as_sf = TRUE`.
 
 | Output                    | Function      |
 | --------------------------|:-------------:|
-| Boundaries of all CCGs | CCG_boundaries_or_location() |
+| Boundaries of all CCGs | CCG_boundaries_or_location()|
 | Boundaries of an individual CCG | CCG_boundaries_or_location(CCG_code = "99H")|
-| Location (approximate) of practices in a CCG, by code | CCG_boundaries_or_location(CCG_code = "99H")|
 | Location (approximate) of a practice in a CCG | CCG_boundaries_or_location(CCG_code = "99H", practice_code = "P87003")|
-| Location (approximate) of a practice in a CCG | CCG_boundaries_or_location(practice_code = "P87003")|
-
-Alternatively, until I make this into a function, you can use the following to return a Simple Features Collection.
-
-```{r}
-st_read("https://openprescribing.net/api/1.0/org_location/?org_type=ccg") %>%
-st_as_sf()
-```
+| Location (approximate) of a practice | CCG_boundaries_or_location(practice_code = "P87003")|
+| Return as sfc. | CCG_boundaries_or_location(as_sf = TRUE)| 
+|  | CCG_boundaries_or_location(CCG_code = "99H", as_sf = TRUE)| 
+|  | CCG_boundaries_or_location(CCG_code = "99H", practice_code = "P87003", as_sf = TRUE)| 
+|  | CCG_boundaries_or_location(practice_code = "P87003", as_sf = TRUE)| 
