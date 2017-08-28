@@ -8,6 +8,8 @@ __These functions give details on drugs/organisations/list sizes.__
  
  *  [CCG_boundaries_or_location()](https://github.com/fergustaylor/openprescribingR/wiki#7-ccg-boundaries)
 
+ *  [location_function()](https://github.com/fergustaylor/openprescribingR/wiki#7-ccg-boundaries)
+
 __These functions allow you to load spending data.__
 
  *  [spending_by_CCG()](https://github.com/fergustaylor/openprescribingR/wiki#2-spending-by-ccg)
